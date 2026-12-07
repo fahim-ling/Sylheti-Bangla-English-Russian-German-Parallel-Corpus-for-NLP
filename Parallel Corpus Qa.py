@@ -1,0 +1,111 @@
+import csv
+import sys
+from pathlib import Path
+
+SENTENCES_COLS = [
+    "index", "sylheti_romanized", "sylheti_bangla", "sylheti_nagri",
+    "bangla_standard", "english_standard", "russian", "german",
+    "domain", "register", "dialect_region", "variant_type",
+]
+
+LEXICONS_COLS = [
+    "index", "sylheti_romanized", "sylheti_bangla", "sylheti_nagri",
+    "bangla_standard", "english_standard", "russian", "german",
+    "domain", "register", "pos", "dialect_region", "variant_type",
+]
+
+CORE_REQUIRED = [
+    "index", "sylheti_romanized", "sylheti_bangla",
+    "bangla_standard", "english_standard",
+]
+
+
+def has_unicode_range(text, start, end):
+    return any(start <= ord(ch) <= end for ch in text)
+
+
+def detect_table_type(file_path):
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.reader(f, delimiter="\t")
+        header = next(reader, [])
+    if header == LEXICONS_COLS:
+        return "lexicons"
+    if header == SENTENCES_COLS:
+        return "sentences"
+    return None
+
+
+def validate_parallel_tsv(file_path, table_type):
+    expected_cols = SENTENCES_COLS if table_type == "sentences" else LEXICONS_COLS
+    errors = []
+    seen_ids = set()
+    seen_pairs = set()
+    total_rows = 0
+
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        if reader.fieldnames != expected_cols:
+            errors.append(f"Header mismatch. Expected {len(expected_cols)} columns.")
+            return total_rows, errors
+
+        for line_num, row in enumerate(reader, start=2):
+            total_rows += 1
+            if None in row or any(v is None for v in row.values()):
+                errors.append(f"Line {line_num}: column count mismatch")
+                continue
+
+            for col in CORE_REQUIRED:
+                if not row[col].strip():
+                    errors.append(f"Line {line_num}: missing '{col}'")
+
+            row_id = row["index"].strip()
+            if row_id in seen_ids:
+                errors.append(f"Line {line_num}: duplicate index '{row_id}'")
+            seen_ids.add(row_id)
+
+            pair_key = (row["sylheti_romanized"].strip().lower(), row["english_standard"].strip().lower())
+            if all(pair_key):
+                if pair_key in seen_pairs:
+                    errors.append(f"Line {line_num}: duplicate parallel pair")
+                seen_pairs.add(pair_key)
+
+            nagri = row["sylheti_nagri"].strip()
+            if nagri and not has_unicode_range(nagri, 0xA800, 0xA82F):
+                errors.append(f"Line {line_num}: 'sylheti_nagri' missing U+A800-U+A82F characters")
+
+            rus = row["russian"].strip()
+            if rus and not has_unicode_range(rus, 0x0400, 0x04FF):
+                errors.append(f"Line {line_num}: 'russian' missing Cyrillic characters")
+
+    return total_rows, errors
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        targets = [(sys.argv[1], Path(sys.argv[2]))]
+    else:
+        # Auto-detects any matching .tsv file by its header (works with any filename)
+        here = Path(__file__).resolve().parent
+        targets = []
+        for tsv_file in sorted(here.glob("*.tsv")):
+            detected = detect_table_type(tsv_file)
+            if detected:
+                targets.append((detected, tsv_file))
+
+    if not targets:
+        print("No matching parallel corpus .tsv files found in this folder.")
+        sys.exit(1)
+
+    has_errors = False
+    for table_name, path in targets:
+        rows, issues = validate_parallel_tsv(path, table_name)
+        print(f"Checked {rows} rows in {path.name} ({table_name})")
+        if issues:
+            has_errors = True
+            for issue in issues:
+                print(" -", issue)
+        else:
+            print(" -> Passed 5-way parallel corpus QA.")
+
+    if has_errors:
+        sys.exit(1)
