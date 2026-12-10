@@ -1,22 +1,664 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sylheti-Bangla-English-Russian-German Parallel Corpus for NLP</title>
-    <meta name="description" content="A multilingual parallel corpus for Sylheti language NLP tasks, aligning Syloti Nagri script and Romanized Sylheti with Bangla, English, Russian, and German.">
-    <meta name="keywords" content="Sylheti, Syloti, NLP, Parallel Corpus, German, Russian, Bangla, Machine Translation, Ahmed Fahim">
-    
-    <!-- গুগল ভেরিফিকেশন ট্যাগ (এখানে আপনার নিজস্ব কোডটি বসাবেন, কোনো কমেন্ট ছেড়ে দিবেন না) -->
+    <meta name="description" content="A 5-way multilingual parallel corpus for Sylheti (syl), aligning Romanized Sylheti, Bangla-script Sylheti, and Syloti Nagri (ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ) with Bangla, English, Russian, and German.">
+    <meta name="keywords" content="Sylheti, Syloti Nagri, NLP, Computational Linguistics, Parallel Corpus, Low-Resource Language, Bangla, English, Russian, German, Fahim Ahmed, Ahmed Fahim, fahim-ling">
+    <meta name="author" content="Fahim Ahmed (Ahmed, Fahim)">
+
+    <!-- Open Graph tags for clean link previews on GitHub, LinkedIn, and social platforms -->
+    <meta property="og:title" content="Sylheti-Bangla-English-Russian-German Parallel Corpus for NLP">
+    <meta property="og:description" content="5-way parallel TSV corpus aligning Sylheti (Romanized, Bangla script, Syloti Nagri) with Bangla, English, Russian, and German.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP">
+
+    <!-- Google Search Console verification tags (kept in head for site ownership verification; invisible to visitors) -->
     <meta name="google-site-verification" content="UE-wr-wIrMkLze7ZKPHRCZxInasVbBSgW3V9GmyU5hs" />
+    <meta name="google-site-verification" content="RtCUeAAz97RJqKwtfcLMQ8qQmFhyTLaxOjizZgShmLY" />
+
+    <!-- Google Fonts for Latin, Bengali, Cyrillic, Monospace, and Unicode Syloti Nagri rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Syloti+Nagri&display=swap" rel="stylesheet">
+
+    <style>
+        /* Dark-first scholarly palette: deep obsidian background, elevated slate cards, and restrained accents */
+        :root {
+            --bg-page: #070a10;
+            --bg-surface: #0e1420;
+            --bg-elevated: #141c2c;
+            --bg-code: #182235;
+            --text-primary: #eef2f7;
+            --text-secondary: #a1b0c4;
+            --text-muted: #6b7b92;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.24);
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-btn: #2563eb;
+            --accent-btn-hover: #1d4ed8;
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.08);
+            --amber-border: rgba(245, 158, 11, 0.28);
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', 'Noto Sans Syloti Nagri', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero section: clean dark gradient with subtle bottom hairline */
+        header.hero {
+            background: radial-gradient(circle at 18% 0%, rgba(37, 99, 235, 0.14), transparent 52%),
+                        linear-gradient(180deg, #0b101b 0%, #070a10 100%);
+            padding: 60px 0 48px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Single-line minimalist metadata strip; scrolls horizontally on narrow screens instead of wrapping */
+        .meta-strip {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 12px;
+            white-space: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding-bottom: 2px;
+        }
+
+        .meta-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .meta-strip .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-strip .meta-item strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .meta-strip .sep {
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            margin-bottom: 16px;
+            max-width: 860px;
+        }
+
+        .hero p.lead {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            max-width: 780px;
+            margin-bottom: 28px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-btn);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-btn-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1b253a;
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        main {
+            padding: 44px 0 68px;
+        }
+
+        section {
+            margin-bottom: 44px;
+        }
+
+        h2.section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+        }
+
+        /* Subtle dark amber callout for gated access & non-commercial terms */
+        .notice-banner {
+            background-color: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-left: 3px solid var(--amber);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 40px;
+        }
+
+        .notice-banner strong {
+            display: block;
+            font-size: 0.94rem;
+            color: #fbbf24;
+            margin-bottom: 4px;
+        }
+
+        .notice-banner p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background-color: var(--bg-code);
+            color: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            background-color: var(--bg-elevated);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        a.tag:hover {
+            border-color: var(--accent);
+            color: var(--accent-hover);
+        }
+
+        /* Dark-mode scrollable data tables for 12-13 column TSV previews */
+        .table-label {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            background-color: var(--bg-surface);
+            margin-bottom: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+
+        td {
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .nagri {
+            font-family: 'Noto Sans Syloti Nagri', sans-serif;
+            font-size: 1.02rem;
+            color: #f8fafc;
+        }
+
+        .clean-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .clean-list li {
+            padding-left: 18px;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .clean-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .clean-list li strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* BibTeX block with copy button */
+        .bibtex-box {
+            position: relative;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.83rem;
+            color: #cbd5e1;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 5px 11px;
+            font-size: 0.76rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #1e293b;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            background-color: #05070c;
+            padding: 28px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1>Sylheti-Bangla-English-Russian-German Parallel Corpus for NLP</h1>
-    <p>Created by Ahmed Fahim, Linguistics Student at Kursk State University.</p>
-    
-    <p>Access the full dataset and source code directly on GitHub:</p>
-    <a href="https://github.com/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP" style="font-size: 18px; font-weight: bold; color: blue;">
-        View Project on GitHub
-    </a>
+
+    <!-- Hero header: single-line minimalist metadata strip, natural project intro, and primary dataset links -->
+    <header class="hero">
+        <div class="container">
+            <div class="meta-strip" aria-label="Dataset metadata">
+                <span class="meta-item"><strong>5-Way Parallel TSV</strong></span>
+                <span class="sep">|</span>
+                <span class="meta-item">License: <strong>CC BY-NC 4.0</strong></span>
+                <span class="sep">|</span>
+                <span class="meta-item">Domain: <strong>NLP &amp; CL</strong></span>
+                <span class="sep">|</span>
+                <span class="meta-item">ISO 639-3: <strong>syl</strong></span>
+            </div>
+
+            <h1>Sylheti-Bangla-English-Russian-German Parallel Corpus for NLP</h1>
+            <p class="lead">
+                A 5-way parallel dataset built from the ground up for Sylheti (<span class="nagri">ꠍꠤꠟꠐꠤ</span>). It aligns Romanized Sylheti, Bangla-script Sylheti, and Unicode Syloti Nagri alongside Standard Bangla, English, Russian, and German—giving NLP researchers and tokenizer experiments clean, structured data across Indo-Aryan, Germanic, and Slavic languages.
+            </p>
+
+            <div class="cta-group">
+                <a class="btn btn-primary" href="https://huggingface.co/datasets/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP" target="_blank" rel="noopener noreferrer">
+                    Full Corpus on Hugging Face (Gated)
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP" target="_blank" rel="noopener noreferrer">
+                    Sample Data &amp; Schema on GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Gated access and attribution notice -->
+        <div class="notice-banner">
+            <strong>Gated Production Access &amp; Non-Commercial License (CC BY-NC 4.0)</strong>
+            <p>
+                Matching idioms, syntax, and Syloti Nagri orthography across five languages takes careful manual checking. To prevent automated scraping and unauthorized commercial training, the full <code>parallel_sentences.tsv</code> and <code>lexicons.tsv</code> files are kept under gated access on Hugging Face. This GitHub repo holds 50-row showcase samples so you can test your Python scripts and tokenizers first.
+            </p>
+        </div>
+
+        <!-- How the corpus is structured -->
+        <section>
+            <h2 class="section-title">How the Corpus is Structured</h2>
+            <div class="grid-3">
+                <div class="card feature-card">
+                    <h3>Three Sylheti Scripts, Five Languages</h3>
+                    <p>
+                        Each row maps Romanized Sylheti, Bangla-script Sylheti, and traditional Syloti Nagri (<span class="nagri">ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ</span>) to Standard Bangla, English, Russian, and German.
+                    </p>
+                </div>
+                <div class="card feature-card">
+                    <h3>Pure Semantic Key (PSK) Indexing</h3>
+                    <p>
+                        Entries use <code>lXXXXX_vXX</code> for lexicons and <code>sXXXXX_vXX</code> for sentences. Regional variants or synonyms share the same concept ID and get distinct <code>_vXX</code> suffixes.
+                    </p>
+                </div>
+                <div class="card feature-card">
+                    <h3>Blank Cells Over Guessed Data</h3>
+                    <p>
+                        Files are strict UTF-8 TSV so commas inside sentences never break columns. Unverified fields stay completely empty (<code>\t\t</code>)—no <code>NaN</code>, <code>Null</code>, or synthetic filler.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files and controlled metadata -->
+        <section>
+            <div class="grid-2">
+                <div class="card feature-card">
+                    <h3>Files in This Project</h3>
+                    <ul class="clean-list" style="margin-top: 10px;">
+                        <li><code>data/parallel_sentences_showcase.tsv</code> — 50 sample rows (12 columns) on GitHub</li>
+                        <li><code>data/lexicons_showcase.tsv</code> — 50 sample rows with POS tags (13 columns) on GitHub</li>
+                        <li><code>parallel_sentences.tsv</code> — Full sentence alignments (gated on Hugging Face)</li>
+                        <li><code>lexicons.tsv</code> — Full vocabulary and dialect variants (gated on Hugging Face)</li>
+                    </ul>
+                </div>
+
+                <div class="card feature-card">
+                    <h3>Controlled Annotation Columns</h3>
+                    <p>
+                        Every row ends with four closed-set sociolinguistic tags so downstream filtering stays predictable:
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">Domain</span>
+                        <span class="tag">Register</span>
+                        <span class="tag">Dialect_Region</span>
+                        <span class="tag">Variant_Type</span>
+                    </div>
+                    <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);">
+                        Regional tags cover <code>Pan-Sylheti</code>, <code>Sylhet_Sadar</code>, <code>Sunamganj</code>, <code>Habiganj</code>, <code>Moulvibazar</code>, <code>Barak_Valley</code>, and <code>Diaspora_UK</code>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schema previews -->
+        <section>
+            <h2 class="section-title">Schema Previews</h2>
+
+            <p class="table-label"><strong>Lexicon Table (13 Columns)</strong> — <code>lexicons.tsv</code></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Index</th>
+                            <th>Sylheti (Romanized)</th>
+                            <th>Sylheti (Bangla)</th>
+                            <th>Syloti Nagri</th>
+                            <th>Bangla</th>
+                            <th>English</th>
+                            <th>Russian</th>
+                            <th>German</th>
+                            <th>Domain</th>
+                            <th>Register</th>
+                            <th>POS</th>
+                            <th>Dialect_Region</th>
+                            <th>Variant_Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>l00001_v01</code></td>
+                            <td><em>tai</em></td>
+                            <td>তাই</td>
+                            <td class="nagri">ꠔꠣꠁ</td>
+                            <td>সে (স্ত্রীলিঙ্গ)</td>
+                            <td>She</td>
+                            <td>Она</td>
+                            <td>Sie</td>
+                            <td>General</td>
+                            <td>Informal</td>
+                            <td>Pronoun</td>
+                            <td>Pan-Sylheti</td>
+                            <td>Base</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-label"><strong>Parallel Sentence Table (12 Columns)</strong> — <code>parallel_sentences.tsv</code></p>
+            <div class="table-wrap" style="margin-bottom: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Index</th>
+                            <th>Sylheti (Romanized)</th>
+                            <th>Sylheti (Bangla)</th>
+                            <th>Syloti Nagri</th>
+                            <th>Bangla</th>
+                            <th>English</th>
+                            <th>Russian</th>
+                            <th>German</th>
+                            <th>Domain</th>
+                            <th>Register</th>
+                            <th>Dialect_Region</th>
+                            <th>Variant_Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>s00001_v01</code></td>
+                            <td><em>tai oxon zaibogi</em></td>
+                            <td>তাই অখন যাইবগি</td>
+                            <td class="nagri">ꠔꠣꠁ ꠅꠈꠘ ꠎꠣꠁꠛꠉꠤ</td>
+                            <td>সে এখন চলে যাবে।</td>
+                            <td>She will leave now.</td>
+                            <td>Она сейчас уйдет.</td>
+                            <td>Sie wird jetzt gehen.</td>
+                            <td>Daily_Life</td>
+                            <td>Informal</td>
+                            <td>Pan-Sylheti</td>
+                            <td>Base</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Roadmap & Author -->
+        <section>
+            <div class="grid-2">
+                <div class="card">
+                    <h2 class="section-title" style="font-size: 1.08rem;">What Comes Next</h2>
+                    <ul class="clean-list">
+                        <li><strong>Scaling Row Count:</strong> Expanding gradually toward 10,000–20,000+ aligned sentences.</li>
+                        <li><strong>Sub-Regional Depth:</strong> Adding more annotated entries across Sylhet, Sunamganj, Habiganj, Moulvibazar, Barak Valley, and UK diaspora speech.</li>
+                        <li><strong>IPA &amp; Acoustic Table:</strong> A linked <code>phonetic_metadata.tsv</code> table via PSK keys to document Sylheti tonogenesis and VOT.</li>
+                        <li><strong>Speech &amp; Nagri OCR:</strong> Collecting spoken audio for ASR/TTS and building OCR support for historical Nagri Pothi manuscripts.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title" style="font-size: 1.08rem;">Author &amp; Links</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">
+                        Maintained by <strong>Fahim Ahmed</strong> (cited as <strong>Ahmed, Fahim</strong>), a native Sylheti speaker and undergraduate Linguistics student at <strong>Kursk State University, Russia</strong>.
+                    </p>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                        Pull requests are closed to keep the annotations consistent; reach out directly if you want research access or want to collaborate.
+                    </p>
+                    <div class="tag-list">
+                        <a class="tag" href="https://fahim-ling.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                        <a class="tag" href="https://github.com/fahim-ling" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a class="tag" href="https://huggingface.co/fahim-ling" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+                        <a class="tag" href="https://www.linkedin.com/in/fahim-ling" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a class="tag" href="https://orcid.org/0009-0001-5383-1081" target="_blank" rel="noopener noreferrer">ORCID</a>
+                        <a class="tag" href="mailto:contact.fahim.ling@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BibTeX Citation -->
+        <section style="margin-bottom: 0;">
+            <h2 class="section-title">Citation</h2>
+            <div class="bibtex-box">
+                <button class="copy-btn" type="button" onclick="copyBibtex(this)">Copy BibTeX</button>
+<pre id="bibtex-code">@misc{ahmed2026sylheti,
+  author       = {Ahmed, Fahim},
+  title        = {Sylheti-Bangla-English-Russian-German Parallel Corpus for NLP},
+  year         = {2026},
+  version      = {1.0.0},
+  publisher    = {Hugging Face},
+  url          = {https://huggingface.co/datasets/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP}
+}</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <span>&copy; 2026 Fahim Ahmed &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></span>
+            <span>
+                <a href="https://github.com/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+                <a href="https://huggingface.co/datasets/fahim-ling/Sylheti-Bangla-English-Russian-German-Parallel-Corpus-for-NLP" target="_blank" rel="noopener noreferrer">Hugging Face</a> &middot;
+                <a href="https://fahim-ling.github.io" target="_blank" rel="noopener noreferrer">fahim-ling.github.io</a>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        // Copies the BibTeX entry to the clipboard and temporarily updates the button label so the user sees confirmation
+        function copyBibtex(button) {
+            const text = document.getElementById('bibtex-code').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = 'Copied';
+                setTimeout(() => {
+                    button.textContent = 'Copy BibTeX';
+                }, 1800);
+            });
+        }
+    </script>
 </body>
 </html>
