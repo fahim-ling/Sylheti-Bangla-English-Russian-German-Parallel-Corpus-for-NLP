@@ -5,7 +5,7 @@
 > **`Domain : NLP & CL`**<br>
 > **`Format : 5-Way Parallel TSV`**
 
-Sylheti has very limited structured digital resources for modern NLP. In this project, I’m building a clean, UTF-8 parallel corpus that maps Romanized Sylheti, Bangla-script Sylheti, and **traditional Syloti Nagri (ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ)** alongside Standard Bangla, English, Russian, and German. The goal is to support machine translation, cross-lingual tokenizers, and regional dialect analysis.
+Sylheti has very limited structured digital resources for modern NLP. In this project, I’m building a clean, UTF-8 parallel corpus that maps Romanized Sylheti, Bangla-script Sylheti, and **traditional Syloti Nagri (ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ)** alongside Standard Bangla, English, Russian, and German. My goal is to support machine translation, cross-lingual tokenizers, and regional dialect analysis.
 
 > 🚨 **NOTICE: FULL DATASET IS HOSTED ON HUGGING FACE (GATED ACCESS)**  
 > To prevent automated scraping and unauthorized commercial training, the complete production corpus is hosted under gated access on Hugging Face. This GitHub repository provides 50+ showcase rows per file so you can inspect the schema and test validation scripts first.
