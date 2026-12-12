@@ -5,7 +5,7 @@
 > **`Domain : NLP & CL`**<br>
 > **`Format : 5-Way Parallel TSV`**
 
-Sylheti (`syl`) carries a distinct tonal system, a long poetic tradition, and its own Syloti Nagri script—yet it still has almost no presence in modern NLP benchmarks. As a native speaker and undergraduate linguistics student, I wanted to build more than a quick bilingual word list: this repository holds the showcase samples, schema rules, and validation scripts for a 5-way parallel corpus aligning Sylheti across three scripts with **Bangla, English, Russian, and German**.
+Sylheti has very limited structured digital resources for modern NLP. In this project, I’m building a clean, UTF-8 parallel corpus that maps Romanized Sylheti, Bangla-script Sylheti, and **traditional Syloti Nagri (ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ)** alongside Standard Bangla, English, Russian, and German. The goal is to support machine translation, cross-lingual tokenizers, and regional dialect analysis.
 
 > 🚨 **NOTICE: FULL DATASET IS HOSTED ON HUGGING FACE (GATED ACCESS)**  
 > To prevent automated scraping and unauthorized commercial training, the complete production corpus is hosted under gated access on Hugging Face. This GitHub repository provides 50+ showcase rows per file so you can inspect the schema and test validation scripts first.
@@ -41,11 +41,11 @@ This GitHub repository holds **showcase samples (50+ entries per file)** and QA 
   - **Lexicons (`lXXXXX_vXX`):** `lXXXXX` identifies the lexical concept/synset, and `vXX` identifies the Sylheti variant or synonym.
   - **Parallel Sentences (`sXXXXX_vXX`):** `sXXXXX` identifies the sentence equivalence group, and `vXX` identifies alternative Sylheti expressions.
 - **Controlled Linguistic Annotation Metadata:** Rows use closed-set annotation columns (left completely empty `\t\t` if unverified; `pos` is included in `lexicons.tsv` only):
-  - **`domain` (12):** `General`, `Daily_Life`, `Time_Calendar`, `Food_Hospitality`, `Nature_Environment`, `Culture_Folklore`, `Religion_Spirituality`, `Health_Medicine`, `Commerce_Economy`, `Education_Science`, `Governance_Law`, or `Technology_Media`.
-  - **`register` (6):** `Informal`, `Colloquial`, `Honorific`, `Formal`, `Code_Switched`, or `Literary_Nagri`.
-  - **`pos` (12, `lexicons` only):** `Noun`, `Pronoun`, `Verb`, `Adjective`, `Adverb`, `Postposition`, `Conjunction`, `Determiner`, `Numeral`, `Particle`, `Interjection`, or `Ideophone`.
-  - **`dialect_region` (7):** `Pan-Sylheti`, `Sylhet_Sadar`, `Sunamganj`, `Habiganj`, `Moulvibazar`, `Barak_Valley`, or `Diaspora_UK`.
-  - **`variant_type` (6):** `Base`, `Regional_Lexical`, `Phonological`, `Morphological`, `Register_Honorific`, or `Loan_Interference`.
+   - <b>domain</b> **(12):** `General`, `Daily_Life`, `Time_Calendar`, `Food_Hospitality`, `Nature_Environment`, `Culture_Folklore`, `Religion_Spirituality`, `Health_Medicine`, `Commerce_Economy`, `Education_Science`, `Governance_Law`, or `Technology_Media`.
+  - <b>register</b> **(6):** `Informal`, `Colloquial`, `Honorific`, `Formal`, `Code_Switched`, or `Literary_Nagri`.
+  - <b>pos</b> *(12, lexicons only):* `Noun`, `Pronoun`, `Verb`, `Adjective`, `Adverb`, `Postposition`, `Conjunction`, `Determiner`, `Numeral`, `Particle`, `Interjection`, or `Ideophone`.
+  - <b>dialect_region</b> **(7):** `Pan-Sylheti`, `Sylhet_Sadar`, `Sunamganj`, `Habiganj`, `Moulvibazar`, `Barak_Valley`, or `Diaspora_UK`.
+  - <b>variant_type</b> **(6):** `Base`, `Regional_Lexical`, `Phonological`, `Morphological`, `Register_Honorific`, or `Loan_Interference`.
 - **Blank Cells Over Guessed Data:** Missing or unverified fields simply stay empty (`\t\t`) rather than being filled with guessed translations.
 
 ### 📊 Data Preview (Lexicons & Sentence Structure)
