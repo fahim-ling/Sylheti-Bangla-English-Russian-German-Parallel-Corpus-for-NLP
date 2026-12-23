@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > `License : CC BY-NC 4.0`  
-> `Domain  : NLP & Computational Linguistics`  
+> `Domain  : NLP & CL`  
 > `Format  : 5-Way Parallel TSV`
 
 Sylheti has very few structured digital resources for modern NLP. In this project, I am building a clean UTF-8 parallel corpus that aligns Romanized Sylheti, Bangla-script Sylheti, and **Syloti Nagri (`ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ`)** with Standard Bangla, English, Russian, and German. The goal is to give researchers and developers reliable data for machine translation, cross-lingual tokenizers, and regional language analysis.
