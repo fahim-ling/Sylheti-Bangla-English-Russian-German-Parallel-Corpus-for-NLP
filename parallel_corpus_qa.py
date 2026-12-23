@@ -84,22 +84,27 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         targets = [(sys.argv[1], Path(sys.argv[2]))]
     else:
-        # Auto-detects any matching .tsv file by its header (works with any filename)
+        # Auto-detects matching .tsv files in data/ first, then in the repository root
         here = Path(__file__).resolve().parent
+        search_dirs = [here / "data", here]
+        candidates = []
+        for directory in search_dirs:
+            if directory.is_dir():
+                candidates.extend(sorted(directory.glob("*.tsv")))
         targets = []
-        for tsv_file in sorted(here.glob("*.tsv")):
+        for tsv_file in candidates:
             detected = detect_table_type(tsv_file)
             if detected:
                 targets.append((detected, tsv_file))
 
     if not targets:
-        print("No matching parallel corpus .tsv files found in this folder.")
+        print("No matching parallel corpus .tsv files found in data/ or repository root.")
         sys.exit(1)
 
     has_errors = False
     for table_name, path in targets:
         rows, issues = validate_parallel_tsv(path, table_name)
-        print(f"Checked {rows} rows in {path.name} ({table_name})")
+        print(f"Checked {rows} rows in {path.relative_to(Path(__file__).resolve().parent) if path.is_relative_to(Path(__file__).resolve().parent) else path.name} ({table_name})")
         if issues:
             has_errors = True
             for issue in issues:
