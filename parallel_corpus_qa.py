@@ -19,6 +19,46 @@ CORE_REQUIRED = [
     "bangla_standard", "english_standard",
 ]
 
+# Controlled closed-set values for corpus metadata columns.
+# Blank cells ("") remain valid because unverified fields are left empty rather than guessed.
+ALLOWED_DOMAINS = {
+    "General", "Daily_Life", "Time_Calendar", "Food_Hospitality",
+    "Nature_Environment", "Culture_Folklore", "Religion_Spirituality",
+    "Health_Medicine", "Commerce_Economy", "Education_Science",
+    "Governance_Law", "Technology_Media", "Social_Emotion",
+    "Travel_Transport",
+}
+
+ALLOWED_REGISTERS = {
+    "Informal", "Colloquial", "Honorific", "Formal",
+    "Code_Switched", "Literary_Nagri",
+}
+
+ALLOWED_POS = {
+    "Noun", "Pronoun", "Verb", "Adjective", "Adverb", "Postposition",
+    "Conjunction", "Determiner", "Numeral", "Particle", "Interjection",
+    "Ideophone", "Proper_Noun", "Classifier",
+}
+
+ALLOWED_DIALECT_REGIONS = {
+    "Pan-Sylheti", "Sylhet_Sadar", "Sunamganj", "Habiganj",
+    "Moulvibazar", "Barak_Valley", "Diaspora_UK",
+}
+
+ALLOWED_VARIANT_TYPES = {
+    "Base", "Regional_Lexical", "Phonological", "Morphological",
+    "Register_Honorific", "Loan_Interference", "Pragmatic_Nuance",
+    "Idiomatic_Figurative",
+}
+
+CLOSED_SET_RULES = {
+    "domain": ALLOWED_DOMAINS,
+    "register": ALLOWED_REGISTERS,
+    "pos": ALLOWED_POS,
+    "dialect_region": ALLOWED_DIALECT_REGIONS,
+    "variant_type": ALLOWED_VARIANT_TYPES,
+}
+
 
 def has_unicode_range(text, start, end):
     return any(start <= ord(ch) <= end for ch in text)
@@ -76,6 +116,13 @@ def validate_parallel_tsv(file_path, table_type):
             rus = row["russian"].strip()
             if rus and not has_unicode_range(rus, 0x0400, 0x04FF):
                 errors.append(f"Line {line_num}: 'russian' missing Cyrillic characters")
+
+            # Checks non-empty controlled metadata values against the locked closed sets.
+            for col, allowed_values in CLOSED_SET_RULES.items():
+                if col in row:
+                    val = row[col].strip()
+                    if val and val not in allowed_values:
+                        errors.append(f"Line {line_num}: invalid '{col}' value '{val}'")
 
     return total_rows, errors
 

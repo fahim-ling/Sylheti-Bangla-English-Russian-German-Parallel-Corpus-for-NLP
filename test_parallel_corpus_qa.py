@@ -42,6 +42,26 @@ class TestParallelCorpusQA(unittest.TestCase):
         self.assertEqual(rows, 2)
         self.assertEqual(len(errors), 2)
 
+    def test_accepts_new_closed_sets_and_rejects_invalid_tag(self):
+        # Verifies newly added domain, pos, and variant_type tags pass, while unknown values fail.
+        tsv = (
+            "index\tsylheti_romanized\tsylheti_bangla\tsylheti_nagri\t"
+            "bangla_standard\tenglish_standard\trussian\tgerman\t"
+            "domain\tregister\tpos\tdialect_region\tvariant_type\n"
+            "l00090_v01\tSylhet\tসিলেট\tꠍꠤꠟꠐ\tসিলেট\tSylhet\tСилхет\tSylhet\t"
+            "Travel_Transport\tColloquial\tProper_Noun\tPan-Sylheti\tBase\n"
+            "l00091_v01\t-khan\tখান\tꠈꠣꠘ\tটি/খানা\tClassifier\tКлассификатор\tKlassifikator\t"
+            "Social_Emotion\tInformal\tClassifier\tSunamganj\tPragmatic_Nuance\n"
+            "l00092_v01\tTest\tটেস্ট\tꠐꠦꠡ꠆ꠐ\tটেস্ট\tTest\tТест\tTest\t"
+            "Invalid_Domain\tInformal\tNoun\tPan-Sylheti\tIdiomatic_Figurative\n"
+        )
+        path = self._write_temp(tsv)
+        rows, errors = validate_parallel_tsv(path, "lexicons")
+        path.unlink()
+        self.assertEqual(rows, 3)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Invalid_Domain", errors[0])
+
 
 if __name__ == "__main__":
     unittest.main()

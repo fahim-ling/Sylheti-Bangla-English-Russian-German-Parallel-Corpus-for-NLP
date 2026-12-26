@@ -275,6 +275,44 @@
             color: var(--accent-hover);
         }
 
+        /* Symmetric grid for Author & Links buttons (3x2 on desktop, 2x3 on narrow mobile, no orphan button) */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .links-grid a.tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            min-height: 36px;
+            padding: 6px 10px;
+        }
+
+        @media (max-width: 640px) {
+            .cta-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-group .btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         /* Dark-mode scrollable data tables for 12-13 column TSV previews */
         .table-label {
             font-size: 0.88rem;
@@ -462,7 +500,7 @@
                 <div class="card feature-card">
                     <h3>Pure Semantic Key (PSK) Indexing</h3>
                     <p>
-                        Entries use <code>lXXXXX_vXX</code> for lexicons and <code>sXXXXX_vXX</code> for sentences. Regional variants or synonyms share the same concept ID and get distinct <code>_vXX</code> suffixes.
+                        Entries use <code>lXXXXX_vXX</code> for lexicons and <code>sXXXXX_vXX</code> for sentences. Regional variants, synonyms, or context-based meanings share the same concept ID and get distinct <code>_vXX</code> suffixes.
                     </p>
                 </div>
                 <div class="card feature-card">
@@ -490,16 +528,17 @@
                 <div class="card feature-card">
                     <h3>Controlled Annotation Columns</h3>
                     <p>
-                        Every row ends with four closed-set sociolinguistic tags so downstream filtering stays predictable:
+                        Rows use fixed metadata tags (<code>pos</code> in lexicons only) so filtering stays clean and consistent:
                     </p>
                     <div class="tag-list">
-                        <span class="tag">Domain</span>
-                        <span class="tag">Register</span>
-                        <span class="tag">Dialect_Region</span>
-                        <span class="tag">Variant_Type</span>
+                        <span class="tag">domain (14)</span>
+                        <span class="tag">register (6)</span>
+                        <span class="tag">pos (14)</span>
+                        <span class="tag">dialect_region (7)</span>
+                        <span class="tag">variant_type (8)</span>
                     </div>
                     <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);">
-                        Regional tags cover <code>Pan-Sylheti</code>, <code>Sylhet_Sadar</code>, <code>Sunamganj</code>, <code>Habiganj</code>, <code>Moulvibazar</code>, <code>Barak_Valley</code>, and <code>Diaspora_UK</code>.
+                        Includes <code>Social_Emotion</code> &amp; <code>Travel_Transport</code> domains, <code>Proper_Noun</code> &amp; <code>Classifier</code> POS tags, and <code>Pragmatic_Nuance</code> &amp; <code>Idiomatic_Figurative</code> variant types across <code>Pan-Sylheti</code>, <code>Sylhet_Sadar</code>, <code>Sunamganj</code>, <code>Habiganj</code>, <code>Moulvibazar</code>, <code>Barak_Valley</code>, and <code>Diaspora_UK</code>.
                     </p>
                 </div>
             </div>
@@ -596,6 +635,7 @@
                     <ul class="clean-list">
                         <li><strong>Scaling Row Count:</strong> Expanding gradually toward 10,000–20,000+ aligned sentences.</li>
                         <li><strong>Sub-Regional Depth:</strong> Adding more annotated entries across Sylhet, Sunamganj, Habiganj, Moulvibazar, Barak Valley, and UK diaspora speech.</li>
+                        <li><strong>Pragmatic &amp; Cultural Notes:</strong> An optional linked <code>pragmatic_notes.tsv</code> table for different readings of the same line (like humor vs. warning), literal meanings, and everyday context.</li>
                         <li><strong>IPA &amp; Acoustic Table:</strong> A linked <code>phonetic_metadata.tsv</code> table via PSK keys to document Sylheti tonogenesis and VOT.</li>
                         <li><strong>Speech &amp; Nagri OCR:</strong> Collecting spoken audio for ASR/TTS and building OCR support for historical Nagri Pothi manuscripts.</li>
                     </ul>
@@ -609,7 +649,7 @@
                     <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
                         Pull requests are closed to keep the annotations consistent; reach out directly if you want research access or want to collaborate.
                     </p>
-                    <div class="tag-list">
+                    <div class="links-grid">
                         <a class="tag" href="https://fahim-ling.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
                         <a class="tag" href="https://github.com/fahim-ling" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a class="tag" href="https://huggingface.co/fahim-ling" target="_blank" rel="noopener noreferrer">Hugging Face</a>

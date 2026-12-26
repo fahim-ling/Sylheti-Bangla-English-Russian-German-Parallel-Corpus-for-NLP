@@ -41,13 +41,17 @@ This GitHub repository contains **sample data (50+ rows per file)** and QA valid
 - **File Format:** Strict UTF-8 **TSV (Tab-Separated Values)** with lowercase `snake_case` headers so commas inside sentences never break columns.
 - **Pure Semantic Key (PSK) Indexing:**
   - **Lexicons (`lXXXXX_vXX`):** `lXXXXX` marks the lexical concept/synset, and `vXX` marks a Sylheti variant or synonym.
-  - **Parallel Sentences (`sXXXXX_vXX`):** `sXXXXX` marks the sentence equivalence group, and `vXX` marks alternative Sylheti phrasings.
-- **Controlled Metadata Columns:** Rows use closed-set annotation tags (left completely empty `\t\t` if unverified; `pos` appears in `lexicons.tsv` only):
-  - **`domain` (12):** `General`, `Daily_Life`, `Time_Calendar`, `Food_Hospitality`, `Nature_Environment`, `Culture_Folklore`, `Religion_Spirituality`, `Health_Medicine`, `Commerce_Economy`, `Education_Science`, `Governance_Law`, or `Technology_Media`.
+  - **Parallel Sentences (`sXXXXX_vXX`):** `sXXXXX` marks the sentence equivalence group, and `vXX` marks alternative Sylheti phrasings or context-based meanings.
+- **Controlled Metadata Columns:** Rows use fixed annotation tags (left completely empty `\t\t` if unverified; `pos` appears in `lexicons.tsv` only):
+  - **`domain` (14):** `General`, `Daily_Life`, `Time_Calendar`, `Food_Hospitality`, `Nature_Environment`, `Culture_Folklore`, `Religion_Spirituality`, `Health_Medicine`, `Commerce_Economy`, `Education_Science`, `Governance_Law`, `Technology_Media`, `Social_Emotion`, or `Travel_Transport`.
   - **`register` (6):** `Informal`, `Colloquial`, `Honorific`, `Formal`, `Code_Switched`, or `Literary_Nagri`.
-  - **`pos` (12, lexicons only):** `Noun`, `Pronoun`, `Verb`, `Adjective`, `Adverb`, `Postposition`, `Conjunction`, `Determiner`, `Numeral`, `Particle`, `Interjection`, or `Ideophone`.
+    - `Colloquial` is for normal everyday spoken Sylheti. `Informal` is for casual, close-friend, or `তুই`/`তুমি` speech.
+    - Keep `register` strictly for formality or writing style (do not put humor or sarcasm here). If a line mixes languages or uses Puthi-style writing, pick `Code_Switched` or `Literary_Nagri`.
+  - **`pos` (14, lexicons only):** `Noun`, `Pronoun`, `Verb`, `Adjective`, `Adverb`, `Postposition`, `Conjunction`, `Determiner`, `Numeral`, `Particle`, `Interjection`, `Ideophone`, `Proper_Noun`, or `Classifier`.
   - **`dialect_region` (7):** `Pan-Sylheti`, `Sylhet_Sadar`, `Sunamganj`, `Habiganj`, `Moulvibazar`, `Barak_Valley`, or `Diaspora_UK`.
-  - **`variant_type` (6):** `Base`, `Regional_Lexical`, `Phonological`, `Morphological`, `Register_Honorific`, or `Loan_Interference`.
+  - **`variant_type` (8):** `Base`, `Regional_Lexical`, `Phonological`, `Morphological`, `Register_Honorific`, `Loan_Interference`, `Pragmatic_Nuance`, or `Idiomatic_Figurative`.
+    - `Pragmatic_Nuance` is for when the same Sylheti line means something different depending on tone (like a sharp warning vs. a playful joke).
+    - `Idiomatic_Figurative` is for idioms, proverbs, or metaphors where a word-for-word translation misses the real meaning.
 - **Blank Cells Over Guessed Data:** If a field is missing or unverified, it stays blank (`\t\t`) rather than being filled with guessed translations.
 
 ---
@@ -71,6 +75,7 @@ This GitHub repository contains **sample data (50+ rows per file)** and QA valid
 ## What Comes Next
 
 - **Expanding the Corpus:** Growing sentence and lexicon coverage steadily toward 10,000–20,000+ manually aligned entries.
+- **Pragmatic & Cultural Notes (`pragmatic_notes.tsv`):** Adding an optional linked table (`sXXXXX_vXX`) for different readings of the same line (like humor vs. warning), literal meanings, and everyday context.
 - **Phonetic & Acoustic Metadata (`phonetic_metadata.tsv`):** Adding a linked IPA table via PSK keys (`lXXXXX_vXX` / `sXXXXX_vXX`) to document Sylheti tonogenesis and VOT.
 - **Speech & Nagri OCR:** Collecting spoken audio for ASR/TTS work and exploring OCR support for historical Syloti Nagri manuscripts.
 
