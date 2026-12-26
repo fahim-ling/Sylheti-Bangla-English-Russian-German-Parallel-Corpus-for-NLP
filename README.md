@@ -89,7 +89,9 @@ External pull requests and direct edits are closed so the annotations stay consi
 
 ## About the Author
 
-I am **Fahim Ahmed** (cited academically as **Ahmed, Fahim**), a native Sylheti speaker and undergraduate Linguistics student at **Kursk State University, Russia**. You can find my other NLP and linguistics work on my [portfolio](https://fahim-ling.github.io/).
+I am **Fahim Ahmed** (cited academically as **Ahmed, Fahim**), a native Sylheti speaker and undergraduate Linguistics student at **Kursk State University, Russia**. I also run [SYLHEX](https://sylhex.pages.dev/) and share my other work on my [portfolio](https://fahim-ling.github.io/).
+
+**Links:** [Website](https://sylhex.pages.dev/) · [Portfolio](https://fahim-ling.github.io) · [GitHub](https://github.com/fahim-ling) · [Hugging Face](https://huggingface.co/fahim-ling) · [LinkedIn](https://www.linkedin.com/in/fahim-ling) · [ORCID](https://orcid.org/0009-0001-5383-1081) · [Email](mailto:contact.fahim.ling@gmail.com)
 
 ---
 
