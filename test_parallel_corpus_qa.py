@@ -16,7 +16,7 @@ class TestParallelCorpusQA(unittest.TestCase):
             "index\tsylheti_romanized\tsylheti_bangla\tsylheti_nagri\t"
             "bangla_standard\tenglish_standard\trussian\tgerman\t"
             "domain\tregister\tdialect_region\tvariant_type\n"
-            "s00001_v01\tAmi okhon zaimugi\tআমি অখন যাইমুগি\tꠀꠝꠤ ꠅꠈꠘ ꠎꠣꠁꠝꠥꠉꠤ\t"
+            "s00001_v01\tAmi okhon zaimugi.\tআমি অখন যাইমুগি।\tꠀꠝꠤ ꠅꠈꠘ ꠎꠣꠁꠝꠥꠉꠤ।\t"
             "আমি এখন চলে যাব।\tI will leave now.\tЯ сейчас уйду.\tIch gehe jetzt.\t"
             "Daily_Life\tInformal\tPan-Sylheti\tBase\n"
         )
@@ -41,6 +41,7 @@ class TestParallelCorpusQA(unittest.TestCase):
         path.unlink()
         self.assertEqual(rows, 2)
         self.assertEqual(len(errors), 2)
+        self.assertIn("l00073_v01", errors[0])
 
     def test_accepts_new_closed_sets_and_rejects_invalid_tag(self):
         # Verifies newly added domain, pos, and variant_type tags pass, while unknown values fail.
@@ -61,6 +62,27 @@ class TestParallelCorpusQA(unittest.TestCase):
         self.assertEqual(rows, 3)
         self.assertEqual(len(errors), 1)
         self.assertIn("Invalid_Domain", errors[0])
+        self.assertIn("l00092_v01", errors[0])
+
+    def test_catches_sentence_case_punctuation_and_nfc(self):
+        # Decomposed 'é' (e + combining acute) fails NFC check; lowercase start & missing '.' fail sentence checks.
+        decomposed_e = "e\u0301"
+        tsv = (
+            "index\tsylheti_romanized\tsylheti_bangla\tsylheti_nagri\t"
+            "bangla_standard\tenglish_standard\trussian\tgerman\t"
+            "domain\tregister\tdialect_region\tvariant_type\n"
+            f"s00099_v01\tamra {decomposed_e}si.\tআমি ভালো।\tꠀꠝꠤ ꠜꠣꠟꠣ।\t"
+            "আমি ভালো আছি।\tI am well\tЯ хорошо.\tMir geht es gut.\t"
+            "Daily_Life\tColloquial\tPan-Sylheti\tBase\n"
+        )
+        path = self._write_temp(tsv)
+        rows, errors = validate_parallel_tsv(path, "sentences")
+        path.unlink()
+        self.assertEqual(rows, 1)
+        self.assertEqual(len(errors), 3)
+        self.assertTrue(any("not Unicode NFC" in e for e in errors))
+        self.assertTrue(any("capital letter" in e for e in errors))
+        self.assertTrue(any("ending punctuation" in e for e in errors))
 
 
 if __name__ == "__main__":

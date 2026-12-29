@@ -1,5 +1,6 @@
 import csv
 import sys
+import unicodedata
 from pathlib import Path
 
 SENTENCES_COLS = [
@@ -13,6 +14,17 @@ LEXICONS_COLS = [
     "bangla_standard", "english_standard", "russian", "german",
     "domain", "register", "pos", "dialect_region", "variant_type",
 ]
+
+TEXT_COLS = [
+    "sylheti_romanized", "sylheti_bangla", "sylheti_nagri",
+    "bangla_standard", "english_standard", "russian", "german",
+]
+
+LATIN_CYRILLIC_COLS = [
+    "sylheti_romanized", "english_standard", "russian", "german",
+]
+
+VALID_END_PUNCT = {".", "।", "?", "!"}
 
 CORE_REQUIRED = [
     "index", "sylheti_romanized", "sylheti_bangla",
@@ -94,35 +106,54 @@ def validate_parallel_tsv(file_path, table_type):
                 errors.append(f"Line {line_num}: column count mismatch")
                 continue
 
+            row_id = row["index"].strip()
+            loc = f"Line {line_num} ({row_id})" if row_id else f"Line {line_num}"
+
             for col in CORE_REQUIRED:
                 if not row[col].strip():
-                    errors.append(f"Line {line_num}: missing '{col}'")
+                    errors.append(f"{loc}: missing '{col}'")
 
-            row_id = row["index"].strip()
             if row_id in seen_ids:
-                errors.append(f"Line {line_num}: duplicate index '{row_id}'")
+                errors.append(f"{loc}: duplicate index '{row_id}'")
             seen_ids.add(row_id)
 
             pair_key = (row["sylheti_romanized"].strip().lower(), row["english_standard"].strip().lower())
             if all(pair_key):
                 if pair_key in seen_pairs:
-                    errors.append(f"Line {line_num}: duplicate parallel pair")
+                    errors.append(f"{loc}: duplicate parallel pair")
                 seen_pairs.add(pair_key)
 
             nagri = row["sylheti_nagri"].strip()
             if nagri and not has_unicode_range(nagri, 0xA800, 0xA82F):
-                errors.append(f"Line {line_num}: 'sylheti_nagri' missing U+A800-U+A82F characters")
+                errors.append(f"{loc}: 'sylheti_nagri' missing U+A800-U+A82F characters")
 
             rus = row["russian"].strip()
             if rus and not has_unicode_range(rus, 0x0400, 0x04FF):
-                errors.append(f"Line {line_num}: 'russian' missing Cyrillic characters")
+                errors.append(f"{loc}: 'russian' missing Cyrillic characters")
+
+            # Checks Unicode NFC normalization across all text columns.
+            for col in TEXT_COLS:
+                val = row[col]
+                if val and val != unicodedata.normalize("NFC", val):
+                    errors.append(f"{loc}: '{col}' is not Unicode NFC normalized")
+
+            # Checks sentence-initial capitalization and ending punctuation (sentences only).
+            if table_type == "sentences":
+                for col in TEXT_COLS:
+                    val = row[col].strip()
+                    if not val:
+                        continue
+                    if val[-1] not in VALID_END_PUNCT:
+                        errors.append(f"{loc}: '{col}' missing ending punctuation")
+                    if col in LATIN_CYRILLIC_COLS and val[0].isalpha() and val[0].islower():
+                        errors.append(f"{loc}: '{col}' should start with a capital letter")
 
             # Checks non-empty controlled metadata values against the locked closed sets.
             for col, allowed_values in CLOSED_SET_RULES.items():
                 if col in row:
                     val = row[col].strip()
                     if val and val not in allowed_values:
-                        errors.append(f"Line {line_num}: invalid '{col}' value '{val}'")
+                        errors.append(f"{loc}: invalid '{col}' value '{val}'")
 
     return total_rows, errors
 
