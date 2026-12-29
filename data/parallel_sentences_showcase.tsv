@@ -1,7 +1,7 @@
 index	sylheti_romanized	sylheti_bangla	sylheti_nagri	bangla_standard	english_standard	russian	german	domain	register	dialect_region	variant_type
 s00001_v01	Tumar nam kita?	তুমার নাম কিতা?	ꠔꠥꠝꠣꠞ ꠘꠣꠝ ꠇꠤꠔꠣ?	তোমার নাম কী?	What is your name?	Как тебя зовут?	Wie heißt du?	Daily_Life	Informal	Pan-Sylheti	Base
 s00002_v01	He bazaro zay.	হে বাজারো যায়।	ꠢꠦ ꠛꠣꠎꠣꠞꠧ ꠎꠣꠄ।	সে বাজারে যায়।	He goes to the market.	Он идёт на рынок.	Er geht zum Markt.	Commerce_Economy	Colloquial	Pan-Sylheti	Base
-s00003_v01	Amra Siloti xikram.	আমরা ছিলটি শিকরাম।	ꠀꠝꠞꠣ ꠍꠤꠟꠐꠤ ꠡꠤꠇꠞꠣꠝ।	আমরা সিলেটি শিখব।	We will learn Sylheti.	Мы выучим силхети.	Wir werden Sylheti lernen.	Education_Science	Colloquial	Pan-Sylheti	Base
+s00003_v01	Amra Siloti xikram.	আমরা ছিলটি শিকরাম।	ꠀꠝꠞꠣ ꠍꠤꠟꠐꠤ ꠡꠤꠇꠞꠣꠝ।	আমরা সিলেটি শিখব।	We will learn Sylheti.	Мы выучим силхети.	Wir lernen Sylheti.	Education_Science	Colloquial	Pan-Sylheti	Base
 s00004_v01	Tumi fani xao.	তুমি ফানি খাও।	ꠔꠥꠝꠤ ꠚꠣꠘꠤ ꠈꠣꠅ।	তুমি পানি খাও।	You drink water.	Ты пьёшь воду.	Du trinkst Wasser.	Daily_Life	Informal	Pan-Sylheti	Base
 s00005_v01	Tai boi foṛe.	তাই বই ফড়ে।	ꠔꠣꠁ ꠛꠁ ꠚꠠꠦ।	সে বই পড়ে।	She reads a book.	Она читает книгу.	Sie liest ein Buch.	Education_Science	Colloquial	Pan-Sylheti	Base
 s00006_v01	Ikano ao.	ইখানো আও।	ꠁꠈꠣꠘꠧ ꠀꠅ।	এখানে এসো।	Come here.	Иди сюда.	Komm her.	General	Informal	Pan-Sylheti	Base
@@ -16,7 +16,7 @@ s00011_v02	Tumi koi zairay?	তুমি কই যাইরায়?	ꠔꠥꠝ
 s00012_v01	Amare boigu deo.	আমারে বইগু দেও।	ꠀꠝꠣꠞꠦ ꠛꠁꠉꠥ ꠖꠦꠅ।	আমাকে বইগুলো দাও।	Give me the books.	Дай мне книги.	Gib mir die Bücher.	General	Informal	Pan-Sylheti	Base
 s00012_v02	Amare boiṭa deo.	আমারে বইটা দেও।	ꠀꠝꠣꠞꠦ ꠛꠁꠐꠣ ꠖꠦꠅ।	আমাকে বইটি দাও।	Give me the book.	Дай мне книгу.	Gib mir das Buch.	General	Informal	Pan-Sylheti	Morphological
 s00013_v01	Fuae kander.	ফুয়াএ কান্দের।	ꠚꠥꠀꠄ ꠇꠣꠘ꠆ꠖꠦꠞ।	ছেলেটি কাঁদছে।	The boy is crying.	Мальчик плачет.	Der Junge weint.	Social_Emotion	Colloquial	Pan-Sylheti	Base
-s00014_v01	Randani xesh.	রান্দানি শেষ।	ꠞꠣꠘ꠆ꠖꠣꠘꠤ ꠡꠦꠡ।	রান্না শেষ।	The cooking is done.	Готовка закончена.	Das Kochen ist fertig.	Daily_Life	Colloquial	Pan-Sylheti	Base
+s00014_v01	Randani xesh.	রান্দানি শেষ।	ꠞꠣꠘ꠆ꠖꠣꠘꠤ ꠡꠦꠡ।	রান্না শেষ।	The cooking is done.	Готовка закончена.	Das Essen ist fertig.	Daily_Life	Colloquial	Pan-Sylheti	Base
 s00015_v01	He douṛia ailo.	হে দৌড়িয়া আইলো।	ꠢꠦ ꠖꠃꠠꠤꠀ ꠀꠁꠟꠧ।	সে দৌড়ে এল।	He came running.	Он прибежал.	Er kam gerannt.	General	Colloquial	Pan-Sylheti	Base
 s00016_v01	Tumi zaitay nay ni?	তুমি যাইতায় নায় নি?	ꠔꠥꠝꠤ ꠎꠣꠁꠔꠣꠄ ꠘꠣꠄ ꠘꠤ?	তুমি কি যাবে না?	Aren't you going?	Ты не пойдёшь?	Gehst du nicht?	General	Informal	Pan-Sylheti	Base
 s00017_v01	Ita kene kórlay?	ইতা কেনে করলায়?	ꠁꠔꠣ ꠇꠦꠘꠦ ꠇꠞꠟꠣꠄ?	এটা কেন করলে?	Why did you do this?	Почему ты это сделал?	Warum hast du das gemacht?	General	Informal	Pan-Sylheti	Base
